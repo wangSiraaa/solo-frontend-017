@@ -1,0 +1,22 @@
+{
+  "name": "park-wheelchair-guide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "12-floor accessible park guide with versioned route state and race-safe floor details",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test tests/engine.test.mjs",
+    "check": "node --test tests/engine.test.mjs",
+    "benchmark": "node scripts/benchmark.mjs",
+    "verify:e2e": "node scripts/verify-e2e.mjs",
+    "setup:browser-runtime": "bash scripts/setup-browser-runtime.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

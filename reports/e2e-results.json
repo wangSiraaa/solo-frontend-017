@@ -1,0 +1,238 @@
+{
+  "generatedAt": "2026-12-09T16:34:10.198Z",
+  "checks": [
+    {
+      "name": "sample API reports 12 floors and 80 connections",
+      "pass": true,
+      "details": {
+        "ok": true,
+        "floors": 12,
+        "connections": 80
+      }
+    },
+    {
+      "name": "DOM chips show 12 floors and 80 connections",
+      "pass": true,
+      "details": {}
+    },
+    {
+      "name": "initial visitor destination is F2 and selection identity is stable",
+      "pass": true,
+      "details": {
+        "destinationId": "f2-b",
+        "routeId": "route:f1-a>f2-b:ramp-west-1|corr-2-a-b",
+        "status": "reachable",
+        "detail": null,
+        "activeFloor": null,
+        "selectedValue": "f2-b"
+      }
+    },
+    {
+      "name": "initial route uses the open west ramp and avoids closed central lift",
+      "pass": true,
+      "details": "route:f1-a>f2-b:ramp-west-1|corr-2-a-b"
+    },
+    {
+      "name": "floor detail is not loaded before explicit opening",
+      "pass": true,
+      "details": {
+        "initialDetail": null,
+        "detailRequests": [
+          "http://127.0.0.1:39545/api/floors/2/detail?floor=2&delay=1200",
+          "http://127.0.0.1:39545/api/floors/7/detail?floor=7&delay=1200&fail=1",
+          "http://127.0.0.1:39545/api/floors/7/detail?floor=7&delay=1200",
+          "http://127.0.0.1:39545/api/floors/2/detail?floor=2"
+        ]
+      }
+    },
+    {
+      "name": "entrance shows current closure",
+      "pass": true,
+      "details": {}
+    },
+    {
+      "name": "print preview initially contains the ramp route identity",
+      "pass": true,
+      "details": {}
+    },
+    {
+      "name": "language switch preserves route identity",
+      "pass": true,
+      "details": {
+        "lang": "en",
+        "routeId": "route:f1-a>f2-b:ramp-west-1|corr-2-a-b",
+        "optionText": "2F · Exhibition Hall A"
+      }
+    },
+    {
+      "name": "language switch localizes destination option",
+      "pass": true,
+      "details": "2F · Exhibition Hall A"
+    },
+    {
+      "name": "language switch localizes summary units",
+      "pass": true,
+      "details": {}
+    },
+    {
+      "name": "destination change keeps a reachable F3 preferred route",
+      "pass": true,
+      "details": {
+        "destinationId": "f3-b",
+        "routeId": "route:f1-a>f3-b:ramp-west-1|corr-2-a-b|lift-central-2",
+        "edges": [
+          "ramp-west-1",
+          "corr-2-a-b",
+          "lift-central-2"
+        ]
+      }
+    },
+    {
+      "name": "ramp closure switches to next route without clearing destination",
+      "pass": true,
+      "details": {
+        "destinationId": "f3-b",
+        "routeId": "route:f1-a>f3-b:corr-1-a-b|corr-1-b-c|lift-east-1|lift-east-2|corr-3-b-c",
+        "edges": [
+          "corr-1-a-b",
+          "corr-1-b-c",
+          "lift-east-1",
+          "lift-east-2",
+          "corr-3-b-c"
+        ]
+      }
+    },
+    {
+      "name": "list, on-screen print preview and hidden print sheet share latest route identity",
+      "pass": true,
+      "details": {
+        "destinationId": "f3-b",
+        "currentRouteId": "route:f1-a>f3-b:corr-1-a-b|corr-1-b-c|lift-east-1|lift-east-2|corr-3-b-c",
+        "regionRouteId": "route:f1-a>f3-b:corr-1-a-b|corr-1-b-c|lift-east-1|lift-east-2|corr-3-b-c",
+        "previewRouteId": "route:f1-a>f3-b:corr-1-a-b|corr-1-b-c|lift-east-1|lift-east-2|corr-3-b-c",
+        "sheetRouteId": "route:f1-a>f3-b:corr-1-a-b|corr-1-b-c|lift-east-1|lift-east-2|corr-3-b-c",
+        "detailStatus": "ready",
+        "advancedNote": true,
+        "rampLinkClosed": true,
+        "activeLinkChips": [
+          "lift-east-1",
+          "lift-east-2"
+        ],
+        "routeRegionText": "\n      \n        \n          One currently passable route\n          Library\n        \n        ● Passable\n      \n      Route identity: route:f1-a>f3-b:corr-1-a-b|corr-1-b-c|lift-east-1|lift-east-2|corr-3-b-c\n      \n        Estimated travel54 m\n        Connections5\n        DestinationLibrary\n      \n      Start: West ramp lobby\n      \n        \n          \n            Corridor\n            Take Floor 1 corridor · West ramp lobby–Central elevator lobby to Central elevator lobby\n          \n          12 m · corr-1-a-b\n        \n      \n      \n        \n          \n            Corridor\n            Take Floor 1 corridor · Central elevator lobby–East elevator lobby to East elevator lobby\n          \n          14 m · corr-1-b-c\n        \n      \n      \n        \n          \n            Accessible elevator\n            Take East accessible elevator 1–2 to East elevator lobby\n          \n          7 m · lift-east-1\n        \n      \n      \n        \n          \n            Accessible elevator\n            Take East accessible elevator 2–3 to East elevator lobby\n          \n          7 m · lift-east-2\n        \n      \n      \n        \n          \n            Corridor\n            Take Floor 3 corridor · Central elevator lobby–East elevator lobby to Central elevator lobby\n          \n          14 m · corr-3-b-c\n        \n      Arrive at destination: Library\n      4 alternative route(s) available\n    "
+      }
+    },
+    {
+      "name": "late detail is aligned to latest closure and does not resurrect ramp",
+      "pass": true,
+      "details": {
+        "destinationId": "f3-b",
+        "currentRouteId": "route:f1-a>f3-b:corr-1-a-b|corr-1-b-c|lift-east-1|lift-east-2|corr-3-b-c",
+        "regionRouteId": "route:f1-a>f3-b:corr-1-a-b|corr-1-b-c|lift-east-1|lift-east-2|corr-3-b-c",
+        "previewRouteId": "route:f1-a>f3-b:corr-1-a-b|corr-1-b-c|lift-east-1|lift-east-2|corr-3-b-c",
+        "sheetRouteId": "route:f1-a>f3-b:corr-1-a-b|corr-1-b-c|lift-east-1|lift-east-2|corr-3-b-c",
+        "detailStatus": "ready",
+        "advancedNote": true,
+        "rampLinkClosed": true,
+        "activeLinkChips": [
+          "lift-east-1",
+          "lift-east-2"
+        ],
+        "routeRegionText": "\n      \n        \n          One currently passable route\n          Library\n        \n        ● Passable\n      \n      Route identity: route:f1-a>f3-b:corr-1-a-b|corr-1-b-c|lift-east-1|lift-east-2|corr-3-b-c\n      \n        Estimated travel54 m\n        Connections5\n        DestinationLibrary\n      \n      Start: West ramp lobby\n      \n        \n          \n            Corridor\n            Take Floor 1 corridor · West ramp lobby–Central elevator lobby to Central elevator lobby\n          \n          12 m · corr-1-a-b\n        \n      \n      \n        \n          \n            Corridor\n            Take Floor 1 corridor · Central elevator lobby–East elevator lobby to East elevator lobby\n          \n          14 m · corr-1-b-c\n        \n      \n      \n        \n          \n            Accessible elevator\n            Take East accessible elevator 1–2 to East elevator lobby\n          \n          7 m · lift-east-1\n        \n      \n      \n        \n          \n            Accessible elevator\n            Take East accessible elevator 2–3 to East elevator lobby\n          \n          7 m · lift-east-2\n        \n      \n      \n        \n          \n            Corridor\n            Take Floor 3 corridor · Central elevator lobby–East elevator lobby to Central elevator lobby\n          \n          14 m · corr-3-b-c\n        \n      Arrive at destination: Library\n      4 alternative route(s) available\n    "
+      }
+    },
+    {
+      "name": "printing a valid route creates one immutable archive record and invokes print",
+      "pass": true,
+      "details": {
+        "printCalls": 1,
+        "copyCalls": 0,
+        "historyCount": 1,
+        "record": {
+          "id": "PRINT-世界时)-1",
+          "edgeIds": [
+            "corr-1-a-b",
+            "corr-1-b-c",
+            "lift-east-1",
+            "lift-east-2",
+            "corr-3-b-c"
+          ],
+          "routeId": "route:f1-a>f3-b:corr-1-a-b|corr-1-b-c|lift-east-1|lift-east-2|corr-3-b-c",
+          "text": "Park Wheelchair Route Guide\nPark Wheelchair Route Sheet\nDestination: Library\nStart: West ramp lobby\nRoute status: Passable\nSegment version v2\nIssued at: 09/12/2026, 16:34:12\nRoute identity: route:f1-a>f3-b:corr-1-a-b|corr-1-b-c|lift-east-1|lift-east-2|corr-3-b-c\n\nStep-by-step path\n1. Start: West ramp lobby\n2. Take Floor 1 corridor · West ramp lobby–Central elevator lobby to Central elevator lobby (12 m)\n3. Take Floor 1 corridor · Central elevator lobby–East elevator lobby to East elevator lobby (14 m)\n4. Take East accessible elevator 1–2 to East elevator lobby (7 m)\n5. Take East accessible elevator 2–3 to East elevator lobby (7 m)\n6. Take Floor 3 corridor · Central elevator lobby–East elevator lobby to Central elevator lobby (14 m)\n7. Arrive at destination: Library\n\nClosed segments at issue: Central accessible elevator 1–2；West accessible ramp 1–2\nThis sheet reflects the latest notices and segment version available when it was generated. The paper copy is a historical record. If a segment on it is later closed, use the guide desk’s current route and archive audit result."
+        },
+        "previewOk": "true"
+      }
+    },
+    {
+      "name": "printed snapshot does not contain the already closed ramp edge",
+      "pass": true,
+      "details": {}
+    },
+    {
+      "name": "total cut explains no route and preserves destination",
+      "pass": true,
+      "details": {
+        "destinationId": "f3-b",
+        "blocking": [
+          "lift-central-1",
+          "lift-east-1",
+          "ramp-west-1"
+        ],
+        "previewOk": "false",
+        "printBlockedVisible": true,
+        "routeStatusPill": "■ No reachable route"
+      }
+    },
+    {
+      "name": "invalid route cannot be printed or copied again and no new archive is added",
+      "pass": true,
+      "details": {
+        "printCalls": 1,
+        "copyCalls": 0,
+        "historyCount": 1,
+        "toastText": "Printed route record created and available for auditSegment suspended: East accessible elevator 1–2The current route is invalid; printing was blockedThe current route is invalid; copying was blocked"
+      }
+    },
+    {
+      "name": "earlier paper record remains as historical evidence and is marked invalid",
+      "pass": true,
+      "details": {
+        "audit": "invalid",
+        "snapshot": "Park Wheelchair Route Guide\nPark Wheelchair Route Sheet\nDestination: Library\nStart: West ramp lobby\nRoute status: Passable\nSegment version v2\nIssued at: 09/12/2026, 16:34:12\nRoute identity: route:f1-a>f3-b:corr-1-a-b|corr-1-b-c|lift-east-1|lift-east-2|corr-3-b-c\n\nStep-by-step path\n1. Start: West ramp lobby\n2. Take Floor 1 corridor · West ramp lobby–Central elevator lobby to Central elevator lobby (12 m)\n3. Take Floor 1 corridor · Central elevator lobby–East elevator lobby to East elevator lobby (14 m)\n4. Take East accessible elevator 1–2 to East elevator lobby (7 m)\n5. Take East accessible elevator 2–3 to East elevator lobby (7 m)\n6. Take Floor 3 corridor · Central elevator lobby–East elevator lobby to Central elevator lobby (14 m)\n7. Arrive at destination: Library\n\nClosed segments at issue: Central accessible elevator 1–2；West accessible ramp 1–2\nThis sheet reflects the latest notices and segment version available when it was generated. The paper copy is a historical record. If a segment on it is later closed, use the guide desk’s current route and archive audit result.",
+        "cannotReprint": true
+      }
+    },
+    {
+      "name": "injected detail failure shows retry UI",
+      "pass": true,
+      "details": {}
+    },
+    {
+      "name": "retry opens the floor detail after failure",
+      "pass": true,
+      "details": {}
+    },
+    {
+      "name": "reopened detail after failure shows the currently valid initial route and closure",
+      "pass": true,
+      "details": {
+        "routeId": "route:f1-a>f2-b:ramp-west-1|corr-2-a-b",
+        "detailStatus": "ready",
+        "activeCorridorClass": "map-edge route-active",
+        "rampChipClass": "link-chip route",
+        "centralClosedChipClass": "link-chip closed",
+        "historyCount": 1
+      }
+    },
+    {
+      "name": "200% font toggle applies and controls have non-zero size without horizontal page overflow",
+      "pass": true,
+      "details": {
+        "htmlFontSize": "32px",
+        "selectWidth": 432,
+        "exitWidth": 187.59375,
+        "horizontalOverflow": false
+      }
+    }
+  ],
+  "ok": true
+}

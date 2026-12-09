@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN" data-font-scale="1">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>园区轮椅通行导览 · 12 层 / 80 连接</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23087155'/%3E%3Ccircle cx='13' cy='7' r='2.4' fill='white'/%3E%3Cpath d='M12 11h5l3 5h4' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='15' cy='22' r='6' stroke='white' stroke-width='2.4' fill='none'/%3E%3Cpath d='M15 16v6l4 2' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./src/styles.css">
+  </head>
+  <body data-session="active">
+    <div id="app-root">
+      <header class="topbar" data-testid="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" role="img" aria-label="">
+              <circle cx="13" cy="7" r="2.6" fill="currentColor"></circle>
+              <path d="M12 11h5l3 5h4" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="15" cy="22" r="6.2" stroke="currentColor" stroke-width="2.6" fill="none"></circle>
+              <path d="M15 16v6l4 2" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <p class="brand-title" data-i18n="appTitle">园区轮椅通行导览</p>
+            <p class="brand-subtitle" data-i18n="appSubtitle">入口先行 · 通告驱动 · 楼层详图按需载入</p>
+          </div>
+        </div>
+
+        <div class="control-bar">
+          <div class="field">
+            <label for="destination-select" data-i18n="destinationLabel">目的地</label>
+            <select id="destination-select" data-testid="destination-select" aria-describedby="sample-summary"></select>
+          </div>
+
+          <button id="language-toggle" class="secondary" type="button" data-testid="language-toggle">English</button>
+          <button id="font-toggle" class="secondary" type="button" data-testid="font-toggle" aria-pressed="false">字号 100%</button>
+
+          <div class="topbar-actions">
+            <span class="session-dot" id="session-status" data-testid="session-status" data-i18n="sessionActive">导览会话进行中</span>
+            <button id="print-button" class="primary" type="button" data-testid="print-route" data-i18n="printRoute">打印路线</button>
+            <button id="copy-button" class="secondary" type="button" data-testid="copy-route" data-i18n="copyRoute">复制路线</button>
+            <button id="exit-button" class="danger-soft" type="button" data-testid="exit-button" data-i18n="exitGuide">退出导览</button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="card" aria-labelledby="entrance-title">
+          <p class="section-kicker" data-i18n="entranceKicker">入口 · 768×1024 演练台</p>
+          <h1 id="entrance-title" class="section-title" data-i18n="appTitle">园区轮椅通行导览</h1>
+          <p id="sample-summary" class="muted small" data-i18n="sampleSummary">样例网络：12 个楼层、80 条可通行连接</p>
+
+          <div class="summary-strip" aria-label="Sample network summary">
+            <span class="chip"><strong id="floor-count-chip">12</strong> <span data-i18n="floorUnit">楼层</span></span>
+            <span class="chip"><strong id="connection-count-chip">80</strong> <span data-i18n="connectionUnit">可通行连接</span></span>
+            <span class="chip" id="version-chip" data-testid="version-chip">路段版本 v1</span>
+          </div>
+
+          <div class="hero-grid">
+            <div class="primary-column">
+              <section id="route-region" class="route-card" data-testid="route-region" aria-live="polite"></section>
+
+              <section class="print-preview-wrap" style="margin-top: 1rem" aria-labelledby="print-preview-title">
+                <div class="card" style="box-shadow: none; padding: 0.9rem">
+                  <div class="card-head" style="margin-bottom: 0.4rem">
+                    <h2 id="print-preview-title" class="section-title" style="font-size: 1.08rem" data-i18n="printPreviewTitle">可打印路线（随最新通告更新）</h2>
+                  </div>
+                  <p class="muted small" style="margin: 0 0 0.7rem" data-i18n="printPreviewHint">打印或复制前会再次校验路段版本；失效路线不能在系统内复制或打印。</p>
+                  <div id="print-preview" class="print-sheet" data-testid="print-preview"></div>
+                </div>
+              </section>
+            </div>
+
+            <aside class="side-column" style="display:grid; gap:1rem; align-content:start">
+              <section class="card" aria-labelledby="closures-heading">
+                <div class="card-head">
+                  <h2 id="closures-heading" class="section-title" style="font-size:1.08rem" data-i18n="closuresTitle">当前封闭路段</h2>
+                  <span class="pill bad" id="closure-count-pill" data-testid="closure-count-pill">1</span>
+                </div>
+                <ul id="closures-list" class="closure-list" data-testid="closures-list"></ul>
+              </section>
+
+              <section class="card" aria-labelledby="notices-heading">
+                <div class="card-head">
+                  <h2 id="notices-heading" class="section-title" style="font-size:1.08rem" data-i18n="noticesTitle">园区通告</h2>
+                  <span class="pill warn" id="notice-count-pill">1</span>
+                </div>
+                <ul id="notices-list" class="notice-list" data-testid="notices-list"></ul>
+              </section>
+            </aside>
+          </div>
+
+          <section class="rehearsal" aria-labelledby="rehearsal-title">
+            <h2 id="rehearsal-title" class="section-title" style="font-size:1.08rem" data-i18n="rehearsalTitle">就地演练控制台</h2>
+            <p class="muted small" style="margin:0.25rem 0 0" data-i18n="rehearsalHint">可复现慢响应、语言/目的地轮换、坡道封路和无路场景。所有操作只影响本会话状态。</p>
+            <div class="rehearsal-actions">
+              <button id="sim-race" class="secondary" type="button" data-testid="sim-race" data-i18n="simRace">演练：迟到详图中换目的地+收通告</button>
+              <button id="sim-closure" class="secondary" type="button" data-testid="sim-closure" data-i18n="simClosure">演练：封闭首选坡道</button>
+              <button id="sim-no-route" class="danger-soft" type="button" data-testid="sim-no-route" data-i18n="simNoRoute">演练：封闭全部跨层连接</button>
+              <button id="reset-rehearsal" class="ghost" type="button" data-testid="reset-rehearsal" data-i18n="resetRehearsal">重置到初始样例</button>
+            </div>
+          </section>
+        </section>
+
+        <section class="card detail-panel" aria-labelledby="detail-heading">
+          <div class="detail-head">
+            <div style="min-width:12rem; flex:1 1 16rem">
+              <h2 id="detail-heading" class="section-title" data-i18n="detailTitle">楼层详图</h2>
+              <p class="muted small" style="margin:0.2rem 0 0" data-i18n="detailLaunchHint">选择楼层后才会请求详图；在入口停留的网络记录中不包含任何楼层详图。</p>
+            </div>
+            <div id="floor-tabs" class="floor-tabs" role="tablist" aria-label="Floor details"></div>
+            <button id="close-detail" class="ghost" type="button" data-testid="close-detail" hidden data-i18n="closeDetail">关闭详图</button>
+          </div>
+          <div id="floor-detail" class="detail-body" data-testid="floor-detail" aria-live="polite"></div>
+        </section>
+
+        <section class="card" aria-labelledby="history-heading">
+          <div class="card-head">
+            <h2 id="history-heading" class="section-title" data-i18n="historyTitle">已产生纸质路线存档</h2>
+            <button id="clear-history" class="ghost" type="button" data-testid="clear-history" data-i18n="historyClear">清空存档</button>
+          </div>
+          <div id="history-region" class="history-list" data-testid="history-list"></div>
+        </section>
+      </main>
+
+      <footer class="page-footer" data-i18n="footerNote">纯静态样例 · 无外部字体/图片 · 楼层详图按需请求</footer>
+    </div>
+
+    <section id="print-sheet" class="print-sheet" data-testid="print-sheet" aria-hidden="true"></section>
+
+    <div id="toast-host" class="toast-host" data-testid="toast-host" aria-live="polite"></div>
+
+    <dialog id="exit-dialog" class="exit-dialog" aria-labelledby="exit-dialog-title">
+      <h2 id="exit-dialog-title" class="section-title" data-i18n="exitDialogTitle">退出本次导览？</h2>
+      <p class="muted" data-i18n="exitDialogBody">当前目的地选择和路线身份会保留在本页演练状态中；已生成的纸质记录仍可核对。</p>
+      <div class="dialog-actions">
+        <button id="exit-cancel" class="ghost" type="button" data-testid="exit-cancel" data-i18n="cancel">取消</button>
+        <button id="exit-confirm" class="danger-soft" type="button" data-testid="exit-confirm" data-i18n="confirmExit">确认退出</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

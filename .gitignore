@@ -1,0 +1,8 @@
+node_modules/
+.browser-runtime/
+/tmp/
+*.log
+.DS_Store
+
+# Generated browser screenshots are evidence but can be regenerated.
+reports/*.png

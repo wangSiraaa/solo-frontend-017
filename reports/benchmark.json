@@ -1,0 +1,467 @@
+{
+  "generatedAt": "2026-12-09T16:34:24.999Z",
+  "environment": {
+    "platform": "linux",
+    "arch": "arm64",
+    "node": "v20.20.2",
+    "playwrightVersion": "1.65.2",
+    "browserVersion": "159.0.8154.6",
+    "executablePath": "/home/node/.cache/ms-playwright/chromium-1255/chrome-linux-arm64/chrome"
+  },
+  "viewport": {
+    "width": 768,
+    "height": 1024
+  },
+  "thresholds": {
+    "budgetBytes": 225280,
+    "layoutLimitCssPx": 12,
+    "dwellMs": 3000,
+    "rotations": 10,
+    "detailRepeats": 10
+  },
+  "sessions": [
+    {
+      "session": 1,
+      "name": "entrance-budget-100pct",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "dwellMs": 3547,
+      "budgetKiB": 220,
+      "scriptImageBodyBytes": 66135,
+      "scriptImageBodyKiB": 64.58,
+      "budgetRemainingKiB": 155.42,
+      "budgetPass": true,
+      "resourceCount": 5,
+      "resources": [
+        {
+          "url": "/src/app.js",
+          "resourceType": "script",
+          "status": 200,
+          "bodyBytes": 36507,
+          "contentLength": 36507,
+          "bodyReadError": null
+        },
+        {
+          "url": "/src/i18n.js",
+          "resourceType": "script",
+          "status": 200,
+          "bodyBytes": 15063,
+          "contentLength": 15063,
+          "bodyReadError": null
+        },
+        {
+          "url": "/src/engine.js",
+          "resourceType": "script",
+          "status": 200,
+          "bodyBytes": 6890,
+          "contentLength": 6890,
+          "bodyReadError": null
+        },
+        {
+          "url": "/src/data.js",
+          "resourceType": "script",
+          "status": 200,
+          "bodyBytes": 6637,
+          "contentLength": 6637,
+          "bodyReadError": null
+        },
+        {
+          "url": "/src/detail-service.js",
+          "resourceType": "script",
+          "status": 200,
+          "bodyBytes": 1038,
+          "contentLength": 1038,
+          "bodyReadError": null
+        }
+      ],
+      "floorDetailRequestCountDuringDwell": 0,
+      "floorDetailRequests": [],
+      "noFloorDetailInRecord": true,
+      "initialRouteId": "route:f1-a>f2-b:ramp-west-1|corr-2-a-b"
+    },
+    {
+      "session": 2,
+      "name": "layout-before-after-detail",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "measurements": [
+        {
+          "scale": 1,
+          "fontScaleLabel": "original / 100%",
+          "before": {
+            "destinationSelect": {
+              "x": 16,
+              "y": 92.922,
+              "width": 216,
+              "height": 44,
+              "top": 92.922,
+              "left": 16
+            },
+            "exitButton": {
+              "x": 350.734,
+              "y": 145.719,
+              "width": 94.781,
+              "height": 44.391,
+              "top": 145.719,
+              "left": 350.734
+            },
+            "scrollY": 0,
+            "innerWidth": 768,
+            "innerHeight": 1024,
+            "documentScrollWidth": 768
+          },
+          "afterOpen": {
+            "destinationSelect": {
+              "x": 16,
+              "y": 92.922,
+              "width": 216,
+              "height": 44,
+              "top": 92.922,
+              "left": 16
+            },
+            "exitButton": {
+              "x": 350.734,
+              "y": 145.719,
+              "width": 94.781,
+              "height": 44.391,
+              "top": 145.719,
+              "left": 350.734
+            },
+            "scrollY": 1581,
+            "innerWidth": 768,
+            "innerHeight": 1024,
+            "documentScrollWidth": 768
+          },
+          "destinationMovement": {
+            "dx": 0,
+            "dy": 0,
+            "maxAxisPx": 0,
+            "distancePx": 0,
+            "within12CssPx": true
+          },
+          "exitMovement": {
+            "dx": 0,
+            "dy": 0,
+            "maxAxisPx": 0,
+            "distancePx": 0,
+            "within12CssPx": true
+          },
+          "movementLimitCssPx": 12,
+          "layoutPass": true,
+          "controlsVisible": {
+            "destinationSelect": true,
+            "languageToggle": true,
+            "fontToggle": true,
+            "printButton": true,
+            "copyButton": true,
+            "exitButton": true,
+            "closeDetail": true
+          }
+        },
+        {
+          "scale": 2,
+          "fontScaleLabel": "200%",
+          "before": {
+            "destinationSelect": {
+              "x": 32,
+              "y": 185.844,
+              "width": 432,
+              "height": 88,
+              "top": 185.844,
+              "left": 32
+            },
+            "exitButton": {
+              "x": 32,
+              "y": 501.031,
+              "width": 187.594,
+              "height": 88,
+              "top": 501.031,
+              "left": 32
+            },
+            "scrollY": 0,
+            "innerWidth": 768,
+            "innerHeight": 1024,
+            "documentScrollWidth": 768
+          },
+          "afterOpen": {
+            "destinationSelect": {
+              "x": 32,
+              "y": 185.844,
+              "width": 432,
+              "height": 88,
+              "top": 185.844,
+              "left": 32
+            },
+            "exitButton": {
+              "x": 32,
+              "y": 501.031,
+              "width": 187.594,
+              "height": 88,
+              "top": 501.031,
+              "left": 32
+            },
+            "scrollY": 4628,
+            "innerWidth": 768,
+            "innerHeight": 1024,
+            "documentScrollWidth": 768
+          },
+          "destinationMovement": {
+            "dx": 0,
+            "dy": 0,
+            "maxAxisPx": 0,
+            "distancePx": 0,
+            "within12CssPx": true
+          },
+          "exitMovement": {
+            "dx": 0,
+            "dy": 0,
+            "maxAxisPx": 0,
+            "distancePx": 0,
+            "within12CssPx": true
+          },
+          "movementLimitCssPx": 12,
+          "layoutPass": true,
+          "controlsVisible": {
+            "destinationSelect": true,
+            "languageToggle": true,
+            "fontToggle": true,
+            "printButton": true,
+            "copyButton": true,
+            "exitButton": true,
+            "closeDetail": true
+          }
+        }
+      ],
+      "allLayoutPass": true
+    },
+    {
+      "session": 3,
+      "name": "memory-rotations-and-repeated-details",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "rotations": 10,
+      "rotationLog": [
+        {
+          "round": 1,
+          "requestedLanguage": "en",
+          "requestedDestinationId": "f1-b",
+          "lang": "en",
+          "destinationId": "f1-b",
+          "destinationChanged": true,
+          "routeId": "route:f1-a>f1-b:corr-1-a-b",
+          "routeStatus": "reachable"
+        },
+        {
+          "round": 2,
+          "requestedLanguage": "zh-CN",
+          "requestedDestinationId": "f2-b",
+          "lang": "zh-CN",
+          "destinationId": "f2-b",
+          "destinationChanged": true,
+          "routeId": "route:f1-a>f2-b:ramp-west-1|corr-2-a-b",
+          "routeStatus": "reachable"
+        },
+        {
+          "round": 3,
+          "requestedLanguage": "en",
+          "requestedDestinationId": "f3-b",
+          "lang": "en",
+          "destinationId": "f3-b",
+          "destinationChanged": true,
+          "routeId": "route:f1-a>f3-b:ramp-west-1|corr-2-a-b|lift-central-2",
+          "routeStatus": "reachable"
+        },
+        {
+          "round": 4,
+          "requestedLanguage": "zh-CN",
+          "requestedDestinationId": "f4-b",
+          "lang": "zh-CN",
+          "destinationId": "f4-b",
+          "destinationChanged": true,
+          "routeId": "route:f1-a>f4-b:ramp-west-1|corr-2-a-b|lift-central-2|lift-central-3",
+          "routeStatus": "reachable"
+        },
+        {
+          "round": 5,
+          "requestedLanguage": "en",
+          "requestedDestinationId": "f5-b",
+          "lang": "en",
+          "destinationId": "f5-b",
+          "destinationChanged": true,
+          "routeId": "route:f1-a>f5-b:ramp-west-1|corr-2-a-b|lift-central-2|lift-central-3|lift-central-4",
+          "routeStatus": "reachable"
+        },
+        {
+          "round": 6,
+          "requestedLanguage": "zh-CN",
+          "requestedDestinationId": "f6-b",
+          "lang": "zh-CN",
+          "destinationId": "f6-b",
+          "destinationChanged": true,
+          "routeId": "route:f1-a>f6-b:ramp-west-1|corr-2-a-b|lift-central-2|lift-central-3|lift-central-4|lift-central-5",
+          "routeStatus": "reachable"
+        },
+        {
+          "round": 7,
+          "requestedLanguage": "en",
+          "requestedDestinationId": "f7-b",
+          "lang": "en",
+          "destinationId": "f7-b",
+          "destinationChanged": true,
+          "routeId": "route:f1-a>f7-b:ramp-west-1|corr-2-a-b|lift-central-2|lift-central-3|lift-central-4|lift-central-5|lift-central-6",
+          "routeStatus": "reachable"
+        },
+        {
+          "round": 8,
+          "requestedLanguage": "zh-CN",
+          "requestedDestinationId": "f8-b",
+          "lang": "zh-CN",
+          "destinationId": "f8-b",
+          "destinationChanged": true,
+          "routeId": "route:f1-a>f8-b:ramp-west-1|corr-2-a-b|lift-central-2|lift-central-3|lift-central-4|lift-central-5|lift-central-6|lift-central-7",
+          "routeStatus": "reachable"
+        },
+        {
+          "round": 9,
+          "requestedLanguage": "en",
+          "requestedDestinationId": "f9-b",
+          "lang": "en",
+          "destinationId": "f9-b",
+          "destinationChanged": true,
+          "routeId": "route:f1-a>f9-b:ramp-west-1|corr-2-a-b|lift-central-2|lift-central-3|lift-central-4|lift-central-5|lift-central-6|lift-central-7|lift-central-8",
+          "routeStatus": "reachable"
+        },
+        {
+          "round": 10,
+          "requestedLanguage": "zh-CN",
+          "requestedDestinationId": "f10-b",
+          "lang": "zh-CN",
+          "destinationId": "f10-b",
+          "destinationChanged": true,
+          "routeId": "route:f1-a>f10-b:ramp-west-1|corr-2-a-b|lift-central-2|lift-central-3|lift-central-4|lift-central-5|lift-central-6|lift-central-7|lift-central-8|lift-central-9",
+          "routeStatus": "reachable"
+        }
+      ],
+      "memory": {
+        "before": {
+          "memory": {
+            "usedJSHeapSize": 1852883,
+            "totalJSHeapSize": 2500063,
+            "jsHeapSizeLimit": 4395630592
+          },
+          "domElements": 226,
+          "activeDetailNodes": 4
+        },
+        "afterTenRotations": {
+          "memory": {
+            "usedJSHeapSize": 1931999,
+            "totalJSHeapSize": 2484087,
+            "jsHeapSizeLimit": 4395630592
+          },
+          "domElements": 294,
+          "activeDetailNodes": 4
+        },
+        "afterRepeatedDetails": {
+          "memory": {
+            "usedJSHeapSize": 2751188,
+            "totalJSHeapSize": 3168168,
+            "jsHeapSizeLimit": 4395630592
+          },
+          "domElements": 346,
+          "activeDetailNodes": 56
+        },
+        "retainedAfterRotationsBytes": 79116,
+        "retainedAfterRotationsMiB": 0.075,
+        "heapGrowthAfterDetailsBytes": 819189
+      },
+      "repeatedDetailDownloads": {
+        "requestedCalls": 10,
+        "observedResponses": 10,
+        "floor": 2,
+        "responses": [
+          {
+            "floor": 2,
+            "status": 200,
+            "bodyBytes": 1535,
+            "url": "http://127.0.0.1:46315/api/floors/2/detail?floor=2"
+          },
+          {
+            "floor": 2,
+            "status": 200,
+            "bodyBytes": 1535,
+            "url": "http://127.0.0.1:46315/api/floors/2/detail?floor=2"
+          },
+          {
+            "floor": 2,
+            "status": 200,
+            "bodyBytes": 1535,
+            "url": "http://127.0.0.1:46315/api/floors/2/detail?floor=2"
+          },
+          {
+            "floor": 2,
+            "status": 200,
+            "bodyBytes": 1535,
+            "url": "http://127.0.0.1:46315/api/floors/2/detail?floor=2"
+          },
+          {
+            "floor": 2,
+            "status": 200,
+            "bodyBytes": 1535,
+            "url": "http://127.0.0.1:46315/api/floors/2/detail?floor=2"
+          },
+          {
+            "floor": 2,
+            "status": 200,
+            "bodyBytes": 1535,
+            "url": "http://127.0.0.1:46315/api/floors/2/detail?floor=2"
+          },
+          {
+            "floor": 2,
+            "status": 200,
+            "bodyBytes": 1535,
+            "url": "http://127.0.0.1:46315/api/floors/2/detail?floor=2"
+          },
+          {
+            "floor": 2,
+            "status": 200,
+            "bodyBytes": 1535,
+            "url": "http://127.0.0.1:46315/api/floors/2/detail?floor=2"
+          },
+          {
+            "floor": 2,
+            "status": 200,
+            "bodyBytes": 1535,
+            "url": "http://127.0.0.1:46315/api/floors/2/detail?floor=2"
+          },
+          {
+            "floor": 2,
+            "status": 200,
+            "bodyBytes": 1535,
+            "url": "http://127.0.0.1:46315/api/floors/2/detail?floor=2"
+          }
+        ],
+        "totalBodyBytes": 15350,
+        "totalBodyKiB": 14.99,
+        "firstBodyBytes": 1535,
+        "firstBodyKiB": 1.5,
+        "additionalAfterFirstBytes": 13815,
+        "additionalAfterFirstKiB": 13.49,
+        "averageBodyBytes": 1535
+      }
+    }
+  ],
+  "checks": {
+    "budgetPass": true,
+    "noFloorDetailDuringEntrance": true,
+    "layoutPass": true,
+    "memoryMeasured": true,
+    "detailRepeatCountObserved": true,
+    "pass": true
+  }
+}
